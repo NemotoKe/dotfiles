@@ -20,6 +20,7 @@ Plug 'nvim-neo-tree/neo-tree.nvim', { 'branch': 'v3.x' }
 Plug 'kevinhwang91/nvim-hlslens'
 Plug 'folke/which-key.nvim'
 Plug 'petertriho/nvim-scrollbar'
+Plug 'nvim-telescope/telescope.nvim', { 'tag': '*' }
 
 " Git
 Plug 'tpope/vim-fugitive'
@@ -30,10 +31,13 @@ Plug 'tpope/vim-commentary'
 Plug 'dominikduda/vim_current_word'
 Plug 'bullets-vim/bullets.vim'
 Plug 'nathanaelkane/vim-indent-guides'
+Plug 'windwp/nvim-autopairs'
+Plug 'FotiadisM/tabset.nvim'
 
 " Navigation & buffers
 Plug 'ctrlpvim/ctrlp.vim'
 Plug 'akinsho/bufferline.nvim', { 'tag': '*' }
+Plug 'simeji/winresizer'
 
 " lsp
 Plug 'neovim/nvim-lspconfig'
@@ -122,6 +126,12 @@ nnoremap <silent> <leader>b :CtrlPBuffer<CR>
 " Space + r : 最近開いたファイル
 nnoremap <silent> <leader>r :CtrlPMRUFiles<CR>
 
+" Telescope (keep existing CtrlP shortcuts)
+nnoremap <silent> <leader>tf :Telescope find_files<CR>
+nnoremap <silent> <leader>tg :Telescope live_grep<CR>
+nnoremap <silent> <leader>tb :Telescope buffers<CR>
+nnoremap <silent> <leader>tr :Telescope oldfiles<CR>
+
 let g:ctrlp_map = ''
 let g:ctrlp_working_path_mode = 'ra'
 let g:ctrlp_show_hidden = 1
@@ -182,6 +192,29 @@ nnoremap <silent> <leader>gc :Git commit<CR>
 nnoremap <silent> <leader>gp :Git push<CR>
 
 lua << EOF
+-- ============================================================
+-- Editing Enhancements
+-- ============================================================
+local has_pairs, autopairs = pcall(require, 'nvim-autopairs')
+if has_pairs then
+  autopairs.setup({})
+end
+
+local has_tabset, tabset = pcall(require, 'tabset')
+if has_tabset then
+  tabset.setup({
+    defaults = { tabwidth = 4, expandtab = true },
+    languages = {
+      go = { tabwidth = 4, expandtab = false },
+      make = { tabwidth = 8, expandtab = false },
+      {
+        filetypes = { 'javascript', 'typescript', 'javascriptreact', 'typescriptreact', 'json', 'yaml', 'lua', 'vim' },
+        config = { tabwidth = 2 },
+      },
+    },
+  })
+end
+
 -- ============================================================
 -- Java LSP Configuration
 -- ============================================================
