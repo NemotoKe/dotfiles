@@ -3,6 +3,7 @@
   "colors": {
     "background": "#010C18",
     "foreground": "#ECDEF4",
+    "glow_foreground": "#F7F3FB",
     "foreground_soft": "#C9C1D6",
     "cursor": "#38FF9D",
     "cursor_text": "#010C18",
