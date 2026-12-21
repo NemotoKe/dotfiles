@@ -67,7 +67,7 @@
   "document": {
     "block_prefix": "\n",
     "block_suffix": "\n",
-    "color": "#ECDEF4",
+    "color": "#F7F3FB",
     "margin": 1
   },
   "emph": {
@@ -140,7 +140,7 @@
     "color": "#FF6AD7"
   },
   "table": {
-    "color": "#ECDEF4"
+    "color": "#F7F3FB"
   },
   "task": {
     "ticked": "[✓] ",
