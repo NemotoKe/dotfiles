@@ -5,8 +5,7 @@
     "indent_token": "│ "
   },
   "code": {
-    "background_color": "#0E304C",
-    "color": "#FFF383"
+    "color": "#BCFF65"
   },
   "code_block": {
     "chroma": {
