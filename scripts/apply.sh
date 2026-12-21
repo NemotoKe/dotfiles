@@ -35,6 +35,11 @@ if ! grep -Fqx -- "$bash_tab" "$HOME/.bashrc"; then
   printf '\n%s\n' "$bash_tab" >> "$HOME/.bashrc"
 fi
 
+bash_glow='if [ -r "$HOME/dotfiles/scripts/glow.sh" ]; then . "$HOME/dotfiles/scripts/glow.sh"; fi'
+if ! grep -Fqx -- "$bash_glow" "$HOME/.bashrc"; then
+  printf '\n%s\n' "$bash_glow" >> "$HOME/.bashrc"
+fi
+
 cp "$DOTFILES/zsh/.zshrc" \
    "$HOME/.zshrc"
 
