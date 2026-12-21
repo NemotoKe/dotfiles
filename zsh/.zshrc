@@ -26,6 +26,10 @@ alias cat='bat --paging=never'
 alias vim='nvim'
 alias vi='nvim'
 
+md() {
+  glow -p -w "$(tput cols)" "$@"
+}
+
 export EDITOR=nvim
 export VISUAL=nvim
 
