@@ -46,7 +46,6 @@ Plug 'windwp/nvim-autopairs'
 Plug 'FotiadisM/tabset.nvim'
 
 " Navigation & buffers
-Plug 'ctrlpvim/ctrlp.vim'
 Plug 'akinsho/bufferline.nvim', { 'tag': '*' }
 Plug 'simeji/winresizer'
 
@@ -126,26 +125,6 @@ nnoremap <A-j> :m .+1<CR>==
 nnoremap <A-k> :m .-2<CR>==
 vnoremap <A-j> :m '>+1<CR>gv=gv
 vnoremap <A-k> :m '<-2<CR>gv=gv
-
-" ============================================================
-" File Navigation (CtrlP)
-" ============================================================
-" Space + p : プロジェクト内のファイル検索
-nnoremap <silent> <leader>p :CtrlP<CR>
-
-" Space + b : 開いているバッファ検索
-nnoremap <silent> <leader>b :CtrlPBuffer<CR>
-
-" Space + r : 最近開いたファイル
-nnoremap <silent> <leader>r :CtrlPMRUFiles<CR>
-
-let g:ctrlp_map = ''
-let g:ctrlp_working_path_mode = 'ra'
-let g:ctrlp_show_hidden = 1
-let g:ctrlp_custom_ignore = {
-      \ 'dir':  '\v[\/](\.git|node_modules|target|build|dist)$',
-      \ 'file': '\v\.(class|jar|war|log)$'
-      \ }
 
 " ============================================================
 " Search
