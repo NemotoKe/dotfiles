@@ -417,6 +417,7 @@ vim.keymap.set('n', '[b', '<cmd>BufferLineCyclePrev<CR>')
 require("neo-tree").setup({
   close_if_last_window = false,
   filesystem = {
+    group_empty_dirs = true,
     filtered_items = {
       visible = true,
       hide_dotfiles = false,
@@ -539,13 +540,6 @@ vim.keymap.set('n', '<leader>bx', function()
     end
   end
 end, { desc = 'Close all file buffers' })
-
--- Neo-Tree
-require("neo-tree").setup({
-  filesystem = {
-    group_empty_dirs = true,
-  },
-})
 
 require("nvim-highlight-colors").setup({
   render = "virtual",
