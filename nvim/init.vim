@@ -10,6 +10,8 @@ let &packpath = &runtimepath
 " ============================================================
 call plug#begin('~/.vim/plugged')
 
+Plug 'artanikin/vim-synthwave84'
+
 " File explorer
 Plug 'nvim-lua/plenary.nvim'
 Plug 'MunifTanjim/nui.nvim'
@@ -81,7 +83,9 @@ set cursorline
 set wildmenu
 set mouse=a
 
-colorscheme synthwave84
+if !empty(globpath(&runtimepath, 'colors/synthwave84.vim'))
+  colorscheme synthwave84
+endif
 highlight Statement guifg=#35FFF2 gui=bold
 
 " Markdown highlights
