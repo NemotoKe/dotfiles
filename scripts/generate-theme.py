@@ -206,6 +206,7 @@ def glow_style(colors: dict[str, Any], roles: dict[str, Any]) -> dict[str, Any]:
     purple = accent["accent_purple"]
     yellow = accent["warning"]
     fg = colors["foreground"]
+    body = colors["glow_foreground"]
     soft = colors["foreground_soft"]
     chroma = {
         "text": fg, "comment": colors["checkbox"], "keyword": pink,
@@ -216,7 +217,7 @@ def glow_style(colors: dict[str, Any], roles: dict[str, Any]) -> dict[str, Any]:
         "generic_deleted": accent["danger"], "generic_inserted": accent["success"],
     }
     return {
-        "document": {"block_prefix": "\n", "block_suffix": "\n", "margin": 1, "color": fg},
+        "document": {"block_prefix": "\n", "block_suffix": "\n", "margin": 1, "color": body},
         "heading": {"bold": True, "block_suffix": "\n"},
         "h1": {"prefix": " ", "suffix": " ", "color": colors["background"], "background_color": pink},
         "h2": {"prefix": "## ", "color": mint},
@@ -245,7 +246,7 @@ def glow_style(colors: dict[str, Any], roles: dict[str, Any]) -> dict[str, Any]:
                 "background": {"background_color": accent["surface"]},
             },
         },
-        "table": {"color": fg},
+        "table": {"color": body},
     }
 
 
