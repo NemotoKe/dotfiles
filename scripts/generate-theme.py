@@ -237,7 +237,7 @@ def glow_style(colors: dict[str, Any], roles: dict[str, Any]) -> dict[str, Any]:
         "link_text": {"color": mint, "bold": True},
         "image": {"color": purple},
         "image_text": {"format": "画像 {{.text}} → ", "color": soft},
-        "code": {"color": yellow, "background_color": colors["tab_surface"]},
+        "code": {"color": accent["inline_code"]},
         "code_block": {
             "margin": 1, "color": fg,
             "chroma": {
