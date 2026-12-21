@@ -29,6 +29,12 @@ if ! grep -Fqx -- "$bash_vi" "$HOME/.bashrc" 2>/dev/null; then
   printf '\n%s\n' "$bash_vi" >> "$HOME/.bashrc"
 fi
 
+# Cycle through completions with Tab in vi insert mode.
+bash_tab='if [[ $- == *i* ]]; then bind -m vi-insert "TAB: menu-complete"; fi'
+if ! grep -Fqx -- "$bash_tab" "$HOME/.bashrc"; then
+  printf '\n%s\n' "$bash_tab" >> "$HOME/.bashrc"
+fi
+
 cp "$DOTFILES/zsh/.zshrc" \
    "$HOME/.zshrc"
 
