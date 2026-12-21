@@ -23,6 +23,12 @@ rsync -a --delete \
 cp "$DOTFILES/karabiner/karabiner.json" \
    "$HOME/.config/karabiner/karabiner.json"
 
+# Enable vi editing in interactive Bash without replacing the user's .bashrc.
+bash_vi='if [[ $- == *i* ]]; then set -o vi; fi'
+if ! grep -Fqx -- "$bash_vi" "$HOME/.bashrc" 2>/dev/null; then
+  printf '\n%s\n' "$bash_vi" >> "$HOME/.bashrc"
+fi
+
 cp "$DOTFILES/zsh/.zshrc" \
    "$HOME/.zshrc"
 
