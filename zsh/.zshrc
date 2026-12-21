@@ -26,9 +26,7 @@ alias cat='bat --paging=never'
 alias vim='nvim'
 alias vi='nvim'
 
-md() {
-  glow -p -w "$(tput cols)" "$@"
-}
+. "$HOME/dotfiles/scripts/glow.sh"
 
 export EDITOR=nvim
 export VISUAL=nvim
