@@ -22,6 +22,15 @@ Plug 'folke/which-key.nvim'
 Plug 'petertriho/nvim-scrollbar'
 Plug 'nvim-telescope/telescope.nvim', { 'tag': '*' }
 
+" Code reading
+if has('nvim-0.12')
+  Plug 'nvim-treesitter/nvim-treesitter', { 'branch': 'main', 'do': ':TSUpdate' }
+else
+  Plug 'nvim-treesitter/nvim-treesitter', { 'branch': 'master', 'do': ':TSUpdate' }
+endif
+Plug 'nvim-treesitter/nvim-treesitter-context'
+Plug 'folke/flash.nvim'
+
 " Git
 Plug 'tpope/vim-fugitive'
 Plug 'sindrets/diffview.nvim'
@@ -126,12 +135,6 @@ nnoremap <silent> <leader>b :CtrlPBuffer<CR>
 " Space + r : 最近開いたファイル
 nnoremap <silent> <leader>r :CtrlPMRUFiles<CR>
 
-" Telescope (keep existing CtrlP shortcuts)
-nnoremap <silent> <leader>tf :Telescope find_files<CR>
-nnoremap <silent> <leader>tg :Telescope live_grep<CR>
-nnoremap <silent> <leader>tb :Telescope buffers<CR>
-nnoremap <silent> <leader>tr :Telescope oldfiles<CR>
-
 let g:ctrlp_map = ''
 let g:ctrlp_working_path_mode = 'ra'
 let g:ctrlp_show_hidden = 1
@@ -192,6 +195,56 @@ nnoremap <silent> <leader>gc :Git commit<CR>
 nnoremap <silent> <leader>gp :Git push<CR>
 
 lua << EOF
+-- Telescope
+local pickers = {
+  f = { 'find_files', 'ファイル名を検索' },
+  g = { 'live_grep', 'プロジェクト内を全文検索' },
+  b = { 'buffers', '開いているバッファ' },
+  r = { 'oldfiles', '最近開いたファイル' },
+  w = { 'grep_string', 'カーソル下の単語をプロジェクト内で検索' },
+  s = { 'current_buffer_fuzzy_find', '現在のファイル内を検索' },
+  j = { 'jumplist', 'ジャンプ履歴' },
+  m = { 'marks', 'マーク一覧' },
+  q = { 'quickfix', 'Quickfix 一覧' },
+  l = { 'resume', '前回の検索を再開' },
+}
+for key, picker in pairs(pickers) do
+  vim.keymap.set('n', '<leader>t' .. key, '<cmd>Telescope ' .. picker[1] .. '<CR>', {
+    silent = true, desc = picker[2],
+  })
+end
+
+-- Code reading (run :TSInstall bash after :PlugInstall)
+if vim.fn.has('nvim-0.12') == 1 then
+  vim.api.nvim_create_autocmd('FileType', {
+    group = vim.api.nvim_create_augroup('ReadingTreesitter', { clear = true }),
+    callback = function(args)
+      local lang = vim.treesitter.language.get_lang(vim.bo[args.buf].filetype)
+      if lang and vim.treesitter.language.add(lang) then
+        vim.treesitter.start(args.buf, lang)
+      end
+    end,
+  })
+else
+  local ok, configs = pcall(require, 'nvim-treesitter.configs')
+  if ok then
+    configs.setup({ highlight = { enable = true } })
+  end
+end
+
+local has_context, context = pcall(require, 'treesitter-context')
+if has_context then
+  context.setup({ max_lines = 3 })
+end
+
+local has_flash, flash = pcall(require, 'flash')
+if has_flash then
+  flash.setup({ modes = { char = { enabled = false } } })
+  vim.keymap.set({ 'n', 'x', 'o' }, '<leader>j', function()
+    flash.jump()
+  end, { desc = '画面内をジャンプ' })
+end
+
 -- ============================================================
 -- Editing Enhancements
 -- ============================================================
@@ -437,6 +490,7 @@ require("scrollbar.handlers.search").setup()
 require("which-key").setup({
   preset = "modern",
 })
+require("which-key").add({ { "<leader>t", group = "Telescope 検索" } })
 
 -- ============================================================
 -- Git Diff View (Diffview)
