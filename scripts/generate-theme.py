@@ -198,8 +198,60 @@ def github_css(colors: dict[str, Any], roles: dict[str, Any]) -> str:
     )
 
 
+def glow_style(colors: dict[str, Any], roles: dict[str, Any]) -> dict[str, Any]:
+    """Build the Glow/Glamour style, leaving the terminal background visible."""
+    accent = {key: color_role(colors, roles, key) for key in roles}
+    pink = accent["accent_pink"]
+    mint = accent["accent_green_soft"]
+    purple = accent["accent_purple"]
+    yellow = accent["warning"]
+    fg = colors["foreground"]
+    soft = colors["foreground_soft"]
+    chroma = {
+        "text": fg, "comment": colors["checkbox"], "keyword": pink,
+        "keyword_reserved": pink, "keyword_type": purple, "operator": mint,
+        "punctuation": soft, "name": fg, "name_function": mint,
+        "name_builtin": purple, "name_class": yellow, "name_tag": pink,
+        "literal_string": yellow, "literal_number": purple,
+        "generic_deleted": accent["danger"], "generic_inserted": accent["success"],
+    }
+    return {
+        "document": {"block_prefix": "\n", "block_suffix": "\n", "margin": 1, "color": fg},
+        "heading": {"bold": True, "block_suffix": "\n"},
+        "h1": {"prefix": " ", "suffix": " ", "color": colors["background"], "background_color": pink},
+        "h2": {"prefix": "## ", "color": mint},
+        "h3": {"prefix": "### ", "color": purple},
+        "h4": {"prefix": "#### ", "color": pink},
+        "h5": {"prefix": "##### ", "color": yellow},
+        "h6": {"prefix": "###### ", "color": soft},
+        "block_quote": {"indent": 1, "indent_token": "│ ", "color": soft},
+        "list": {"level_indent": 2},
+        "item": {"block_prefix": "• "},
+        "enumeration": {"block_prefix": ". "},
+        "task": {"ticked": "[✓] ", "unticked": "[ ] "},
+        "strong": {"bold": True, "color": pink},
+        "emph": {"italic": True, "color": soft},
+        "strikethrough": {"crossed_out": True},
+        "hr": {"format": "\n────────────\n", "color": colors["checkbox"]},
+        "link": {"underline": True, "color": accent["accent_blue"]},
+        "link_text": {"color": mint, "bold": True},
+        "image": {"color": purple},
+        "image_text": {"format": "画像 {{.text}} → ", "color": soft},
+        "code": {"color": yellow, "background_color": colors["tab_surface"]},
+        "code_block": {
+            "margin": 1, "color": fg,
+            "chroma": {
+                **{token: {"color": value} for token, value in chroma.items()},
+                "background": {"background_color": accent["surface"]},
+            },
+        },
+        "table": {"color": fg},
+    }
+
+
 def main() -> None:
     document, colors, roles = load_source()
+    write_json(ROOT / "theme" / "glow.json", glow_style(colors, roles))
     write_text(ROOT / "ghostty" / "themes" / document["name"], ghostty_theme(colors))
     write_json(
         ROOT / "chrome" / "manifest.json", chrome_manifest(document, colors, roles)
