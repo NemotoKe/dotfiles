@@ -1,28 +1,9 @@
-syntax enable
-set background=dark
-set termguicolors
-set number relativenumber
-set cursorline
-
-colorscheme synthwave84
-highlight Statement guifg=#35FFF2 gui=bold
-
-
-" Markdownを読みやすくする
-autocmd FileType markdown setlocal wrap linebreak breakindent
-autocmd FileType markdown setlocal conceallevel=0
-autocmd FileType markdown setlocal spelllang=en_us
-
-highlight markdownH1 guifg=#FF4FD8 gui=bold
-highlight markdownH2 guifg=#35FFF2 gui=bold
-highlight markdownH3 guifg=#9D7BFF gui=bold
-highlight markdownCode guifg=#5CFFB0
-highlight markdownCodeBlock guifg=#5CFFB0
-
 " ============================================================
 " Plugins
 " ============================================================
 call plug#begin('~/.vim/plugged')
+
+Plug 'artanikin/vim-synthwave84'
 
 " Neo-tree
 Plug 'nvim-lua/plenary.nvim'
@@ -54,6 +35,29 @@ Plug 'nvim-tree/nvim-web-devicons'
 Plug 'akinsho/bufferline.nvim', { 'tag': '*' }
 
 call plug#end()
+
+syntax enable
+set background=dark
+set termguicolors
+set number relativenumber
+set cursorline
+
+if !empty(globpath(&runtimepath, 'colors/synthwave84.vim'))
+  colorscheme synthwave84
+endif
+highlight Statement guifg=#35FFF2 gui=bold
+
+
+" Markdownを読みやすくする
+autocmd FileType markdown setlocal wrap linebreak breakindent
+autocmd FileType markdown setlocal conceallevel=0
+autocmd FileType markdown setlocal spelllang=en_us
+
+highlight markdownH1 guifg=#FF4FD8 gui=bold
+highlight markdownH2 guifg=#35FFF2 gui=bold
+highlight markdownH3 guifg=#9D7BFF gui=bold
+highlight markdownCode guifg=#5CFFB0
+highlight markdownCodeBlock guifg=#5CFFB0
 
 " ============================================================
 " Basic
