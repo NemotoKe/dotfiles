@@ -29,7 +29,6 @@ Plug 'bullets-vim/bullets.vim'
 Plug 'nathanaelkane/vim-indent-guides'
 
 Plug 'tpope/vim-fugitive'
-Plug 'ctrlpvim/ctrlp.vim'
 
 Plug 'nvim-tree/nvim-web-devicons'
 Plug 'akinsho/bufferline.nvim', { 'tag': '*' }
@@ -83,15 +82,6 @@ nnoremap <silent> <Esc> :nohlsearch<CR><Esc>
 " Space + e : ファイルツリー
 nnoremap <silent> <leader>e :NERDTreeToggle<CR>
 let NERDTreeShowHidden = 1
-
-" Space + p : プロジェクト内のファイル検索
-nnoremap <silent> <leader>p :CtrlP<CR>
-
-" Space + b : 開いているバッファ検索
-nnoremap <silent> <leader>b :CtrlPBuffer<CR>
-
-" Space + r : 最近開いたファイル
-nnoremap <silent> <leader>r :CtrlPMRUFiles<CR>
 
 " ウィンドウ移動
 nnoremap <C-h> <C-w>h
@@ -165,18 +155,3 @@ let g:bullets_enabled_file_types = [
       \ 'text',
       \ 'gitcommit'
       \ ]
-
-" ============================================================
-" CtrlP
-" ============================================================
-
-let g:ctrlp_map = ''
-let g:ctrlp_working_path_mode = 'ra'
-let g:ctrlp_show_hidden = 1
-
-" node_modulesやGit内部は除外
-let g:ctrlp_custom_ignore = {
-      \ 'dir':  '\v[\/](\.git|node_modules|target|build|dist)$',
-      \ 'file': '\v\.(class|jar|war|log)$'
-      \ }
-
